@@ -1,40 +1,29 @@
-# Automação de Pipeline de Dados (ETL)
+# Multi-target ETL: API to PostgreSQL, MongoDB and BigQuery
 
-## 🛠️ Introdução 
-Desenvolvimento de um pipeline de dados robusto e automatizado para a ingestão, transformação e carregamento (ETL/ELT) de dados, visando à exploração e ao estudo de diferentes arquiteturas e particularidades de conexão com múltiplos data sinks. O projeto foca na demonstração de proficiência na integração e persistência de dados em ambientes heterogêneos.
+## Business problem
+The same source often has to feed a relational database, a document store and a cloud warehouse. This study builds one Python pipeline for the three.
 
-## 📝 Problema de Negócios 
-O processo de aquisição e preparação de dados frequentemente se depara com a ineficiência operacional, caracterizada pela extração manual (sujeita a erros humanos) e pelo consumo direto de fontes (como portais), resultando em alta latência e baixa escalabilidade. Este projeto propõe a orquestração completa e automatizada do fluxo de dados, aplicando as melhores práticas de Engenharia de Dados e utilizando ferramentas padrões de mercado para construir um sistema resiliente e performático.
+## Architecture
+```mermaid
+flowchart LR
+    A["randomuser.me API"] --> B["Pandas: flatten and type"]
+    B --> C[("PostgreSQL: selected columns")]
+    B --> D[("MongoDB")]
+    B --> E[("BigQuery")]
+```
 
-## 🎓 Metodologia 
-A implementação segue o ciclo de vida do pipeline de dados, abrangendo as seguintes etapas técnicas:
+## Stack
+Python · Pandas · SQLAlchemy · PyMongo · google-cloud-bigquery
 
-Extração (E): Consumo programático de dados via API (RESTful) utilizando requisições HTTP (requests).
+## How to run
+1. `pip install -r requirements.txt`
+2. Copy `.env.example` to `.env` and fill it in.
+3. Authenticate with Google Cloud: `gcloud auth application-default login`
+4. Create the BigQuery dataset.
+5. `python project/scripts/etl_project.py`
 
-Transformação (T): Processamento e data wrangling dos dados brutos em Python (utilizando Pandas), garantindo a qualidade, consistência e adequação ao esquema final (modelagem).
+## Screenshots
 
-Carregamento (L) em Data Warehouses Relacionais: Configuração de schema e carregamento dos dados tratados em PostgreSQL.
-
-Carregamento (L) em Bancos NoSQL: Configuração de coleções/documentos e carregamento em MongoDB, explorando suas estruturas flexíveis.
-
-Carregamento (L) em Plataformas Cloud-Scale: Ingestão de dados no Google BigQuery, aproveitando sua arquitetura de data warehousing na nuvem.
-
-## 📊 Habilidades 
--Linguagens & Ambientes	Python (incluindo scripting e ambientes como Jupyter Notebook/Lab)
-
--Engenharia de Dados	ETL/ELT, Arquitetura de Pipeline, API Integration (requests), Data Wrangling e Transformação de Dados com Pandas
-
--Bancos de Dados & Data Warehousing	Google BigQuery (SQL cloud-native), PostgreSQL (SQL Relacional), MongoDB (NoSQL / Orientado a Documentos)
-
-## 🛫 Como Rodar o Projeto
-Para ter uma correta execução do projeto, é necessário garantir algumas configurações:
-- No seu ambiente Python, instale as bibliotecas necessárias, segundo o arquivo "requirements.txt"
-- Crie localmente seus bancos PostgreSQL e MongoDB.
-- Tenha em seu ambiente um arquivo .env com as suas respectivas chaves de segurança e conexões aos seus bancos, ou você pode trocar as strings de conexões direto no código (não recomendado por expor diretamente as suas informações de segurança).
-- Crie sua conta, dataset e tabela no seu ambiente do Google BigQuery.
-- Para acessar corretamente a sua conta do Google BigQuery, tenha configurado localmente na sua máquina o seu "GoogleCloudSDKInstaller", com suas configurações de conexão.
-
-## 🪄 Projeto Final 
 <img width="1308" height="179" alt="image" src="https://github.com/user-attachments/assets/68bb4e06-7534-4264-b944-90d5ebd043f6" />
 
 <img width="1428" height="903" alt="image" src="https://github.com/user-attachments/assets/f5a27e62-5535-4e8f-92f6-9caf105a925f" />
@@ -45,14 +34,10 @@ Para ter uma correta execução do projeto, é necessário garantir algumas conf
 
 <img width="1524" height="826" alt="image" src="https://github.com/user-attachments/assets/568b3bff-be8c-4c63-b72b-c854c3c3e25a" />
 
+## Results
+One run extracts from the API, normalizes the JSON and appends it to the three targets. The code includes retry with exponential backoff and memory control.
 
-
-
-
-
-
-
-
-
-
-
+## Known limitations and next steps
+- Loads only append, so repeated runs can duplicate records: add keys and upserts
+- Add tests for the transformation
+- Add CI with GitHub Actions
