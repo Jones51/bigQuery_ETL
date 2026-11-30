@@ -4,13 +4,10 @@
 The same source often has to feed a relational database, a document store and a cloud warehouse. This study builds one Python pipeline for the three.
 
 ## Architecture
-```mermaid
-flowchart LR
-    A["randomuser.me API"] --> B["Pandas: flatten and type"]
-    B --> C[("PostgreSQL: selected columns")]
-    B --> D[("MongoDB")]
-    B --> E[("BigQuery")]
-```
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="img/architecture-dark.png">
+  <img alt="Architecture: a public REST API, Python extraction with retries and Pandas transformation, appended to PostgreSQL, MongoDB and BigQuery." src="img/architecture.png" width="100%">
+</picture>
 
 ## Stack
 Python · Pandas · SQLAlchemy · PyMongo · google-cloud-bigquery
