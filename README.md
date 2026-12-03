@@ -34,7 +34,6 @@ Python · Pandas · SQLAlchemy · PyMongo · google-cloud-bigquery
 ## Results
 One run extracts from the API, normalizes the JSON and appends it to the three targets. The code includes retry with exponential backoff and memory control.
 
-## Known limitations and next steps
-- Loads only append, so repeated runs can duplicate records: add keys and upserts
-- Add tests for the transformation
-- Add CI with GitHub Actions
+## Known limitations
+- Loads only append, so repeated runs can duplicate records
+- No automated tests or CI
